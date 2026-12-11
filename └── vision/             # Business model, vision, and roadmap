@@ -6,4 +6,24 @@
 - **Phase 2: Storage & Processing Engine**
   - Integrate S3-compatible object storage for secure audio file uploads and downloads.
   - Implement message broker and basic asynchronous worker nodes for audio ingestion.
-- **Phase 3
+- **Phase 3: DSP & AI Integration**
+  - Integrate C++/Rust/Python processing pipelines into worker nodes.
+  - Implement job status tracking and telemetry.
+- **Phase 4: Frontend & User Interface**
+  - Develop Next.js web application for project workspaces, audio waveform visualisation, and dashboard management.
+
+## 6. Browser-Based DSP Architecture
+To enable real-time audio playback, scrubbing, previewing, and client-side light DSP/restoration directly in the browser without constant server roundtrips, the platform incorporates a robust client-side audio pipeline:
+
+- **Web Audio API Graph**:
+  - Acts as the foundational routing and mixing substrate in the browser.
+  - Manages `AudioContext`, gain nodes, analyser nodes, and destination outputs.
+- **AudioWorklet Nodes**:
+  - Custom DSP processing runs in dedicated real-time audio threads via `AudioWorkletProcessor`.
+  - Avoids main-thread UI jank and audio stuttering by keeping sample-accurate buffer manipulation off the main JavaScript thread.
+- **WebAssembly (WASM) Integration**:
+  - High-performance C++ and Rust DSP algorithms (filters, EQ, noise suppression modules) are compiled to WASM.
+  - Loaded into the `AudioWorkletGlobalScope`, allowing near-native execution speed for real-time audio manipulation in the browser.
+- **Off-Main-Thread Messaging & Ring Buffers**:
+  - Utilises `MessagePort` and `SharedArrayBuffer` backed by lock-free Ring Buffers for zero-copy communication between the React/Next.js UI thread and the AudioWorklet thread.
+  - Transmits parameter automation data (e.g., slider changes for filter cutoff) and visualisation data (FFT frequency bins) efficiently.

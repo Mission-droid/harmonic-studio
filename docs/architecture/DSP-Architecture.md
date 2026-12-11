@@ -38,3 +38,8 @@ The metering system architecture provides real-time visual feedback for audio mo
 - **Worklet-Level Calculation**: Peak, RMS, and LUFS (Integrated, Short-term, and Momentary per ITU-R BS.1770-4 standards) are computed directly inside the `AudioWorkletProcessor` render loop.
 - **Atomic Data Exchange**: Metering statistics are written to lock-free ring buffers backed by `SharedArrayBuffer` at audio-rate intervals.
 - **UI Render Synchronisation**: The React frontend polls or receives animation frame triggers (`requestAnimationFrame`) to read latest meter values from shared memory, driving smooth 60fps UI meters and loudness history graphs.
+
+## 8. File Export Architecture
+The file export architecture manages client-side and server-side encoding and packaging of processed audio stems:
+- **Client-Side Encoding (WASM)**: Lighter exports (WAV, compressed MP3/AAC via WASM-based encoders) are encoded directly in browser background workers, allowing immediate direct downloads without server storage roundtrips.
+-

@@ -25,3 +25,8 @@
 - **Client-Side Rendering & Export**: Utilises browser WebAssembly (WASM) encoders and `OfflineAudioContext` for instant client-side rendering of lightweight edits, generating direct local downloads without server roundtrips.
 - **Server-Side Batch Packaging**: Handles heavy multi-stem output bundles (e.g., separated vocals, accompaniment, and instrument stems) on worker nodes, packaging them into compressed ZIP archives in S3 and issuing secure presigned download links.
 - **Metadata Embedding**: Automatically injects ID3/FLAC metadata tags (title, artist, processing profile) into exported assets prior to client delivery.
+
+## 9. Database Migration Strategy
+- **Migration Tooling**: Utilisation of version-controlled SQL migration scripts executed via automated CI/CD pipelines (e.g., Prisma Migrate, Alembic, or golang-migrate) to ensure deterministic schema evolution.
+- **Zero-Downtime Deployments**: Adherence to backward-compatible database changes (expand-and-contract pattern) for all table modifications, ensuring running services do not experience disruption during rolling updates.
+- **Automated Testing & Rollbacks**: Migrations are tested against staging databases in CI before production deployment, with automated rollback scripts prepared for critical failures.

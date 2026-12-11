@@ -30,7 +30,7 @@ const s3Client = new S3Client({
 
 const BUCKET_NAME = process.env.S3_BUCKET_NAME || "core-audio-platform-assets";
 const MAX_FILE_SIZE = 500 * 1024 * 1024; // 500MB limit
-const ALLOWED_FORMATS = ["wav", "flac", "mp3", "aiff"];
+const ALLOWED_FORMATS = ["wav", "flac", "mp3", "aiff", "aac"];
 
 function getContentType(extension: string): string {
   switch (extension) {
@@ -38,6 +38,8 @@ function getContentType(extension: string): string {
       return "audio/wav";
     case "mp3":
       return "audio/mpeg";
+    case "aac":
+      return "audio/aac";
     case "flac":
       return "audio/flac";
     case "aiff":

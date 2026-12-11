@@ -21,6 +21,9 @@ The Core Platform provides the foundational infrastructure, authentication, proj
   - **Stem Bundling**: Package multi-track restoration outputs (e.g., vocals, accompaniment, noise stems) into compressed ZIP archives with secure presigned download links.
   - **Metadata Tagging**: Automatically embed ID3/FLAC metadata tags (title, artist, album, processing profile applied) into exported audio assets.
   - **Client & Server Rendering**: Support instant browser-based export rendering via WASM/OfflineAudioContext for lighter tasks, alongside robust background server-side rendering for heavy AI batch jobs.
+- **Presets Management**:
+  - **Factory Presets**: Pre-configured processing profiles (e.g., Podcast Voice Enhancement, Vinyl Restoration, Live Concert Mastering) tailored for common audio cleanup scenarios.
+  - **User-Defined Presets**: Ability for users to save, update, share, and delete custom parameter configurations for EQs, compressors, limiters, and AI restoration pipelines.
 
 ## 4. Technical Constraints & Limits
 - **Supported Audio Formats**: WAV, FLAC, MP3, AIFF (uncompressed preferred for processing pipelines).
@@ -35,4 +38,4 @@ The Core Platform provides the foundational infrastructure, authentication, proj
 
 ## 6. Document Status
 - **Status**: Approved for Sprint 1 execution.
-- **Version**: 1.2
+- **Version**: 1.3

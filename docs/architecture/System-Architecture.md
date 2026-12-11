@@ -54,3 +54,11 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
 - **Risks**:
   - *High latency during peak load*: Large concurrent audio uploads and heavy AI model inferences may strain message queues and worker capacity. (Mitigation: Implement horizontal pod autoscaling and chunked multipart uploads).
   - *Format compatibility issues*: Unusual or corrupted audio codecs from clients may cause worker crashes. (Mitigation: Implement strict validation and transcoding layers prior to queue ingestion).
+
+## 7. Package Boundaries
+- **Strict Dependency Direction**:
+  - `apps/` and `services/` may depend on `packages/*`.
+  - `packages/*` must not depend on any application or service in `apps/` or `services/`.
+  - Shared packages should remain lightweight, framework-agnostic, and well-tested.
+- **Cross-Service Communication**:
+  - Services must communicate via well-defined REST/gRPC contracts or async message payloads defined within `packages/shared-types`. Direct database sharing between services is strictly prohibited.

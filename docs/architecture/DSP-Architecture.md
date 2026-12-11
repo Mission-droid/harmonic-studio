@@ -33,13 +33,19 @@ To ensure interactive scrubbing, zero-latency parameter adjustments, and instant
 - **Parameter Interpolation**: Smoothing coefficients applied during parameter automation to completely eliminate zipper noise and clicks.
 - **Latency Optimisation**: Internal block sizes of 128 samples per render quantum to achieve sub-10ms round-trip latency.
 
-## 4. Server-Side Batch & AI Processing Engine
+## 4. Offline Rendering Pipeline
+The offline rendering pipeline provides non-real-time, background audio rendering for exports, previews, and complex DSP chains without stuttering or dropouts:
+- **OfflineAudioContext Instantiation**: Configured with target sample rates (e.g. 44.1kHz, 48kHz), channel counts, and exact buffer lengths matching export specifications.
+- **Background Buffer Processing**: Stems and audio assets are processed through the complete serial/parallel DSP and restoration graph in a background thread.
+- **Export & Encoding**: Rendered PCM buffers are extracted, encoded into target audio formats (WAV, FLAC, MP3, AAC), and bundled for download or cloud synchronisation.
+
+## 5. Server-Side Batch & AI Processing Engine
 For heavy deep learning restoration models, multi-track stem separation, and large file rendering (up to 2GB / 2 hours):
 - **Worker Nodes (`/services/dsp-worker`)**: Containerised Python/C++/Rust workers pulling tasks asynchronously from message brokers (RabbitMQ/Redis).
 - **AI Pipelines**: GPU-accelerated PyTorch/ONNX models for vocal isolation, spectral restoration, and classical artifact removal.
 - **Storage Integration**: Fetches raw audio from S3 object storage and writes processed multi-track output bundles back with strict versioning.
 
-## 5. Shared DSP Modules & Algorithms
+## 6. Shared DSP Modules & Algorithms
 Consistency between client preview and server export is maintained via shared algorithms:
 - **EQ**: Biquad filters supporting peaking, shelving, and bandpass characteristics with bilinear transform coefficient calculation.
 - **Compressor**: Peak and RMS envelope detectors with configurable attack, release, threshold, ratio, and knee width.
@@ -47,12 +53,12 @@ Consistency between client preview and server export is maintained via shared al
 - **Noise Reduction**: Spectral subtraction and gating for real-time Web Audio alongside advanced DNN noise suppression on server workers.
 - **Stereo Processing**: Mid-Side (M/S) encoding/decoding, stereo widening, and constant-power panning laws.
 
-## 6. Metering & Visualisation Architecture
+## 7. Metering & Visualisation Architecture
 - **LUFS Metering (ITU-R BS.1770-4)**: Integrated, short-term (3s), and momentary (400ms) loudness calculations with K-weighting filters.
 - **True Peak & RMS**: Oversampled peak detection and fast RMS ballistics.
 - **Waveform & Spectrogram Generation**: Multi-resolution peak-envelope extraction and Short-Time Fourier Transform (STFT) FFT bin calculations offloaded to Web Workers.
 
-## 7. Module Integration Points
+## 8. Module Integration Points
 - **Verbal Audio Cleaner**: Speech enhancement, de-essing, and room reverb removal.
 - **MP3 Cleaner Restorer**: Psychoacoustic artifact removal and bandwidth extension for lossy codecs.
 - **Classical Music Restorer**: Click/pop detection and interpolation, hum notch filtering, and rumble reduction.

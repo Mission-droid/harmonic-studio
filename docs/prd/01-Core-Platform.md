@@ -30,8 +30,8 @@ The Core Platform provides the foundational infrastructure, authentication, proj
   - Tracking of resource lifecycle events (project creation, audio asset uploads, job execution, file exports) for accountability, troubleshooting, and compliance.
 
 ## 4. Technical Constraints & Limits
-- **Supported Audio Formats**: WAV, FLAC, MP3, AIFF (uncompressed preferred for processing pipelines).
-- **File Size Limits**: Up to 500MB per individual audio upload.
+- **Supported Audio Formats**: WAV, FLAC, MP3, AIFF, AAC (uncompressed preferred for processing pipelines).
+- **File Size Limits**: Up to 2GB per individual audio upload (supporting long-form recordings up to 2 hours).
 - **Rate Limiting**: API request throttling applied per user/tier to prevent resource exhaustion.
 
 ## 5. Non-Functional Requirements
@@ -42,4 +42,4 @@ The Core Platform provides the foundational infrastructure, authentication, proj
 
 ## 6. Document Status
 - **Status**: Approved for Sprint 1 execution.
-- **Version**: 1.5
+- **Version**: 1.6

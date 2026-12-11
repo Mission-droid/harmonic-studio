@@ -29,7 +29,7 @@ const s3Client = new S3Client({
 });
 
 const BUCKET_NAME = process.env.S3_BUCKET_NAME || "core-audio-platform-assets";
-const MAX_FILE_SIZE = 500 * 1024 * 1024; // 500MB limit
+const MAX_FILE_SIZE = 2048 * 1024 * 1024; // 2GB limit supporting up to 2-hour audio files
 const ALLOWED_FORMATS = ["wav", "flac", "mp3", "aiff", "aac"];
 
 function getContentType(extension: string): string {
@@ -54,7 +54,7 @@ export async function generatePresignedUploadUrl(
 ): Promise<PresignedUrlResponse> {
   // Validate file size
   if (req.fileSize > MAX_FILE_SIZE) {
-    throw new Error(`File size exceeds maximum limit of 500MB.`);
+    throw new Error(`File size exceeds maximum limit of 2GB.`);
   }
 
   // Validate format
@@ -78,8 +78,8 @@ export async function generatePresignedUploadUrl(
     },
   });
 
-  // Generate presigned URL valid for 15 minutes
-  const uploadUrl = await getSignedUrl(s3Client, command, { expiresIn: 900 });
+  // Generate presigned URL valid for 30 minutes for large file uploads
+  const uploadUrl = await getSignedUrl(s3Client, command, { expiresIn: 1800 });
 
   return {
     uploadUrl,

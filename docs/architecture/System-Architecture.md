@@ -15,3 +15,9 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
 2. An event is published to the Message Broker.
 3. Processing workers pick up the task, fetch the audio, apply the requested DSP/AI pipelines, and write the output back to Object Storage.
 4. Client is notified via WebSockets or polling upon completion.
+
+## 4. Repository Structure
+- `apps/`: Frontend applications, client interfaces, and user dashboards.
+- `services/`: Backend microservices including the API Gateway, core business logic, and DSP/AI worker nodes.
+- `packages/`: Shared libraries, common types, utility packages, and shared configuration.
+- `docs/`: Product Requirements Documents (PRDs), architecture guides, sprint plans, and AI agent prompts.

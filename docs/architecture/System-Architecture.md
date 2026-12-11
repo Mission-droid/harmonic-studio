@@ -21,3 +21,12 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
 - `services/`: Backend microservices including the API Gateway, core business logic, and DSP/AI worker nodes.
 - `packages/`: Shared libraries, common types, utility packages, and shared configuration.
 - `docs/`: Product Requirements Documents (PRDs), architecture guides, sprint plans, and AI agent prompts.
+
+## 5. Observability, Monitoring & Error Handling
+- **Centralised Logging**: Structured JSON logging across all microservices correlated with distributed trace IDs (OpenTelemetry).
+- **Metrics & Alerting**: Prometheus and Grafana dashboards tracking CPU/GPU utilisation, queue depth, error rates, and API latency.
+- **Error Handling Strategy**: Standardised error payload responses across all APIs with distinct error codes for retryable processing failures versus client-side validation errors.
+
+## 6. Security & Compliance
+- **Encryption**: TLS 1.3 in transit; AES-256 encryption at rest for all audio assets and relational database records.
+- **Access Control**: Least-privilege IAM policies for S3 buckets and microservice communication via mTLS or internal token validation.

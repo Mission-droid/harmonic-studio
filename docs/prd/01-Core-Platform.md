@@ -14,7 +14,13 @@ The Core Platform provides the foundational infrastructure, authentication, proj
 - **Job Management Dashboard**: Real-time tracking of audio processing tasks (queued, processing, completed, failed).
 - **Storage & Streaming**: Secure temporary storage and streaming playback of processed audio outputs.
 
-## 4. Non-Functional Requirements
+## 4. Technical Constraints & Limits
+- **Supported Audio Formats**: WAV, FLAC, MP3, AIFF (uncompressed preferred for processing pipelines).
+- **File Size Limits**: Up to 500MB per individual audio upload.
+- **Rate Limiting**: API request throttling applied per user/tier to prevent resource exhaustion.
+
+## 5. Non-Functional Requirements
 - High availability and horizontal scalability for worker nodes.
 - Secure handling and encryption of user audio data at rest and in transit.
 - API response times under 200ms for standard CRUD operations.
+- Graceful degradation and clear user notification if processing workers fail or time out.

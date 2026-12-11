@@ -1,7 +1,7 @@
 # Sprint 1: Foundation and Core Platform Setup
 
 ## 1. Sprint Goal
-Establish the foundational repository structure, set up core infrastructure services, implement basic user authentication, and define the initial CI/CD pipeline.
+Establish the foundational repository structure, set up core infrastructure services, implement basic user authentication, define the initial CI/CD pipeline, and establish basic logging/monitoring standards.
 
 ## 2. User Stories & Tasks
 - **[CORE-01] Repository Setup & Monorepo Configuration**
@@ -14,7 +14,10 @@ Establish the foundational repository structure, set up core infrastructure serv
   - Create Docker Compose configuration for local development (PostgreSQL, Redis/Message Broker).
   - Set up GitHub Actions workflow for automated testing and linting.
 - **[CORE-04] System Architecture Documentation**
-  - Finalise and review initial system architecture diagrams and documentation.
+  - Finalise and review initial system architecture diagrams, error handling strategy, and documentation.
+- **[CORE-05] Observability & Logging Setup**
+  - Configure structured JSON logging middleware for core services.
+  - Set up initial health check endpoints (`/healthz`) across all backend services.
 
 ## 3. Definition of Done
 - Code reviewed and merged into the `main` branch.

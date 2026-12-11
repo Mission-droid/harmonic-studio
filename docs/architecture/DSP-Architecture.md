@@ -7,4 +7,11 @@ The Digital Signal Processing (DSP) architecture of the Core Audio Platform is e
   - Purpose: Real-time audio playback, interactive scrubbing, live parameter tweaking, waveform rendering, and lightweight DSP/restoration previewing without network roundtrips.
   - Core Technologies: Web Audio API, `AudioWorklet`, WebAssembly (WASM), and `SharedArrayBuffer` with lock-free ring buffers.
 - **Server-Side Batch & AI Processing Engine**:
-  - Purpose:
+  - Purpose: Heavy neural network inference (noise suppression, stem separation, classical music restoration), multi-track mixing, and large file rendering.
+  - Core Technologies: Containerised worker nodes (`/services/dsp-worker`), message brokers (RabbitMQ/Kafka), PyTorch/TensorFlow, and native C++/Rust binaries.
+
+## 2. Shared DSP Modules: EQ
+The Equalisation (EQ) module provides precise frequency shaping across both real-time client previewing and server-side batch rendering:
+- **Filter Topologies**: Biquad filter implementations supporting peaking, low-shelf, high-shelf, low-pass, high-pass, and bandpass characteristics.
+- **Coefficient Calculation**: Bilinear transform formulas computed in real-time or offline to map filter frequencies and Q factors to digital domain coefficients.
+- **State Interpolation**: Parameter smoothing coefficients applied during filter gain, frequency, or Q adjustments to prevent audible zipper noise and clicks during interactive UI automation.

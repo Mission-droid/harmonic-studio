@@ -32,6 +32,8 @@ To enable real-time audio playback, scrubbing, previewing, and client-side light
   - Fast Fourier Transform (FFT) frequency spectrum analysis implemented via WASM/AnalyserNodes within AudioWorklets to drive real-time graphical spectrum analysers, spectrograms, and frequency-dependent metering on the frontend UI.
 - **Waveform generation**:
   - Efficient client-side audio decoding and peak-envelope extraction using Web Audio API buffer decoding and multi-resolution peak calculation to render smooth, responsive waveform visualisations across zoom levels in the UI.
+- **Offline rendering**:
+  - Utilisation of `OfflineAudioContext` for non-real-time, background rendering of complex DSP chains and audio stems directly in the browser before export or cloud sync.
 - **WASM Integration**:
   - High-performance C++ and Rust DSP algorithms are compiled to WASM.
   - Loaded into the `AudioWorkletGlobalScope`, allowing near-native execution speed for real-time audio manipulation in the browser.

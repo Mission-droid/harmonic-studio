@@ -34,3 +34,9 @@ The waveform generation architecture provides efficient, multi-resolution audio 
 - **Audio Decoding**: Decodes raw audio files (`ArrayBuffer`) into PCM data via `AudioContext.decodeAudioData`.
 - **Peak-Envelope Extraction**: Processes PCM samples in blocks to compute minimum and maximum peak values per pixel column across multiple zoom levels.
 - **Worker Offloading**: Offloads heavy peak calculations to Web Workers to ensure the main UI thread remains fully responsive during file ingestion and rendering.
+
+## 7. Spectrogram Architecture
+The spectrogram architecture provides time-frequency visualisations for detailed audio editing and inspection:
+- **Short-Time Fourier Transform (STFT)**: Computes overlapping windowed FFT frames via WASM or Web Audio AnalyserNodes to map frequency magnitude over time.
+- **Color Mapping & Rendering**: Converts linear or logarithmic magnitude values into color-mapped image buffers (e.g., viridis/inferno color palettes) rendered efficiently onto HTML5 Canvas or WebGL contexts.
+- **Off-Main-Thread Processing**: Computes spectrogram tiles in background Web Workers or dedicated worklets to prevent UI blocking during large audio file navigation.

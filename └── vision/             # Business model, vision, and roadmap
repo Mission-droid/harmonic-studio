@@ -24,6 +24,8 @@ To enable real-time audio playback, scrubbing, previewing, and client-side light
 - **EQ Modules**:
   - Multi-band parametric EQ and filter modules implemented via WebAssembly (WASM) running inside AudioWorklets.
   - Provides real-time frequency shaping, high-pass/low-pass filters, and parametric shelf controls with zero audible latency during parameter automation.
+- **Compressor Modules**:
+  - Dynamic range compression, peak limiting, and sidechain processing implemented via WASM inside AudioWorklets for real-time control.
 - **WASM Integration**:
   - High-performance C++ and Rust DSP algorithms are compiled to WASM.
   - Loaded into the `AudioWorkletGlobalScope`, allowing near-native execution speed for real-time audio manipulation in the browser.

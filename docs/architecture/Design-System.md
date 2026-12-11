@@ -78,3 +78,9 @@ The Harmonic Studio Design System provides the foundational visual, interaction,
 - **Main Workspace Canvas**: Central viewport dedicated to audio timelines, waveform editors, multi-track mixing consoles, and spectrogram visualisers.
 - **Inspector & Telemetry Sidebar**: Right-hand collapsible panel displaying active module parameters, real-time LUFS/True Peak meters, and job execution logs.
 - **Bottom Transport & Status Bar**: Fixed docking area for global transport controls, timecode display, CPU/memory performance indicators, and asynchronous job progress notifications.
+
+## 6. Audio Workspace Layouts
+- **Multitrack Arrangement View**: Optimised for stem separation and multi-channel audio arrangement, featuring stacked horizontal audio track lanes with individual mute, solo, volume automation curves, and zoom-responsive waveform rendering.
+- **Mixing Console View**: Traditional DAW mixer layout presenting vertical channel strips side-by-side with large peak/RMS meters, rotary pan knobs, insert slots for EQs/compressors, and hardware-style faders.
+- **Restoration & Spectral Editor View**: Dual-pane or overlaid spectrogram and waveform view optimised for surgical audio cleaning (click/pop removal, spectral noise reduction brushing, transient shaping).
+- **Podcast & Voice Recording Layout**: Streamlined single-track or dual-host voice layout focusing on dialogue isolation, automatic loudness leveling (LUFS target matching), and one-click podcast enhancement presets.

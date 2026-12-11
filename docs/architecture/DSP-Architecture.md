@@ -3,7 +3,14 @@
 ## 1. Overview
 The Digital Signal Processing (DSP) architecture of the Core Audio Platform spans both client-side (browser/desktop) real-time previewing and server-side high-throughput batch processing. This document details the pipelines, modules, and execution environments.
 
-## 2. Browser-Based DSP Pipeline
+## 2. Audio Processing Graph
+The client-side audio processing graph is structured as a directed acyclic graph (DAG) managed via the Web Audio API:
+- **Source Nodes**: HTML5 `<audio>` elements, `AudioBufferSourceNode` loaded via fetch/decode, or live microphone input streams (`MediaStreamAudioSourceNode`).
+- **Processing Nodes**: Chain of custom `AudioWorkletNode` instances executing WebAssembly (WASM) DSP modules (EQ, compression, limiting, restoration filters).
+- **Analysis & Metering Nodes**: `AnalyserNode` and custom worklet-based meters tapping into the graph for real-time FFT, waveform rendering, and LUFS metering without disrupting the audio stream.
+- **Destination Node**: `AudioContext.destination` routing to the system hardware output.
+
+## 3. Browser-Based DSP Pipeline
 To enable real-time audio playback, scrubbing, previewing, and client-side light DSP/restoration directly in the browser without constant server roundtrips, the platform incorporates a robust client-side audio pipeline:
 
 - **Web Audio API Graph**:
@@ -32,7 +39,7 @@ To enable real-time audio playback, scrubbing, previewing, and client-side light
   - Utilises `MessagePort` and `SharedArrayBuffer` backed by lock-free Ring Buffers for zero-copy communication between the React/Next.js UI thread and the AudioWorklet thread.
   - Transmits parameter automation data (e.g., slider changes for filter cutoff) and visualisation data (FFT frequency bins) efficiently.
 
-## 3. Server-Side Processing Engine
+## 4. Server-Side Processing Engine
 For heavy AI restoration models, multi-track mixing, and batch processing:
 - **Worker Nodes (`/services/dsp-worker`)**:
   - Containerised Python/C++/Rust workers pulling tasks from the Message Broker.

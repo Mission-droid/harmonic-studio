@@ -32,3 +32,9 @@ The shared effects architecture ensures consistent DSP algorithms across both cl
 - **WASM Core Modules**: Core DSP algorithms (filters, dynamics, restoration) are implemented in C++ or Rust and compiled to WebAssembly for browser use.
 - **Native Worker Libraries**: The exact same C++ or Rust source algorithms are compiled as native shared libraries (`.so`, `.dylib`, or Rust crates) for use in Python/Node.js server-side worker nodes via FFI.
 - **Parity & Verification**: Automated regression test suites feed identical test signals through both the client-side WASM and server-side native pipelines to verify bit-exact or perceptually identical audio output.
+
+## 7. Metering System Architecture
+The metering system architecture provides real-time visual feedback for audio monitoring without placing computational strain on the main UI thread:
+- **Worklet-Level Calculation**: Peak, RMS, and LUFS (Integrated, Short-term, and Momentary per ITU-R BS.1770-4 standards) are computed directly inside the `AudioWorkletProcessor` render loop.
+- **Atomic Data Exchange**: Metering statistics are written to lock-free ring buffers backed by `SharedArrayBuffer` at audio-rate intervals.
+- **UI Render Synchronisation**: The React frontend polls or receives animation frame triggers (`requestAnimationFrame`) to read latest meter values from shared memory, driving smooth 60fps UI meters and loudness history graphs.

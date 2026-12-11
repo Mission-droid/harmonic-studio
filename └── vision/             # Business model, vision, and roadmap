@@ -28,6 +28,8 @@ To enable real-time audio playback, scrubbing, previewing, and client-side light
   - Dynamic range compression, peak limiting, and sidechain processing implemented via WASM inside AudioWorklets for real-time control.
 - **Limiter Modules**:
   - Brickwall limiting and transparent peak control implemented via WASM in AudioWorklets to prevent digital clipping during playback and real-time monitoring.
+- **FFT Analysis**:
+  - Fast Fourier Transform (FFT) frequency spectrum analysis implemented via WASM/AnalyserNodes within AudioWorklets to drive real-time graphical spectrum analysers, spectrograms, and frequency-dependent metering on the frontend UI.
 - **WASM Integration**:
   - High-performance C++ and Rust DSP algorithms are compiled to WASM.
   - Loaded into the `AudioWorkletGlobalScope`, allowing near-native execution speed for real-time audio manipulation in the browser.

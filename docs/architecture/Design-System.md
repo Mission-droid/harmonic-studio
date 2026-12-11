@@ -11,22 +11,26 @@ The Harmonic Studio Design System provides the foundational visual, interaction,
 
 ## 3. Design Tokens & Color Palette
 
-### 3.1 Colour Palette (Dark Mode First)
+### 3.1 Comprehensive Colour Palette (Dark Mode First DAW Aesthetic)
 - **Neutrals (Slate/Zinc scale)**:
-  - Background Base (`--bg-base`): `#09090b` (Zinc 950)
-  - Surface Panel (`--bg-surface`): `#18181b` (Zinc 900)
-  - Surface Border (`--border-color`): `#27272a` (Zinc 800)
-  - Text Primary (`--text-primary`): `#f4f4f5` (Zinc 100)
-  - Text Muted (`--text-muted`): `#a1a1aa` (Zinc 400)
-- **Primary Brand Accents**:
-  - Harmonic Blue (`--accent-primary`): `#3b82f6` (Blue 500)
-  - Glow / Active (`--accent-glow`): `rgba(59, 130, 246, 0.3)`
-- **Audio Metering & Status Colors**:
-  - Safe Meter (`--meter-safe`): `#10b981` (Emerald 500)
-  - Warning Meter (`--meter-warning`): `#f59e0b` (Amber 500)
-  - Peak / Clip (`--meter-peak`): `#ef4444` (Red 500)
-  - Success (`--status-success`): `#22c55e` (Green 500)
-  - Error (`--status-error`): `#ef4444` (Red 500)
+  - Background Base (`--bg-base`): `#09090b` (Zinc 950) - Main application viewport background.
+  - Surface Panel (`--bg-surface`): `#18181b` (Zinc 900) - Inspector panels, track headers, and modal containers.
+  - Surface Elevated (`--bg-elevated`): `#27272a` (Zinc 800) - Dropdown menus, tooltips, and active card layers.
+  - Surface Border (`--border-color`): `#3f3f46` (Zinc 700) - Dividers, track grid lines, and interactive component borders.
+  - Text Primary (`--text-primary`): `#f4f4f5` (Zinc 100) - Primary headings, active timecodes, and high-emphasis labels.
+  - Text Secondary (`--text-secondary`): `#d4d4d8` (Zinc 300) - Secondary labels and descriptions.
+  - Text Muted (`--text-muted`): `#a1a1aa` (Zinc 400) - Inactive controls, minor metadata, and timestamps.
+- **Primary Brand & Interaction Accents**:
+  - Harmonic Blue (`--accent-primary`): `#3b82f6` (Blue 500) - Primary actions, active transport playhead, and selected states.
+  - Harmonic Blue Hover (`--accent-hover`): `#2563eb` (Blue 600) - Interactive hover state for primary buttons.
+  - Glow / Active (`--accent-glow`): `rgba(59, 130, 246, 0.3)` - Ambient focus rings and active plugin highlights.
+- **Audio Metering & Status Semantic Colors**:
+  - Safe Meter (`--meter-safe`): `#10b981` (Emerald 500) - Normal audio operating levels (-60dB to -18dB).
+  - Warning Meter (`--meter-warning`): `#f59e0b` (Amber 500) - Headroom warning levels (-18dB to -3dB).
+  - Peak / Clip (`--meter-peak`): `#ef4444` (Red 500) - Overload and clipping indicator (>0dB).
+  - Success (`--status-success`): `#22c55e` (Green 500) - Successful processing job completion and healthy status badges.
+  - Warning (`--status-warning`): `#f59e0b` (Amber 500) - Job warnings or non-blocking issues.
+  - Error (`--status-error`): `#ef4444` (Red 500) - Processing failures, failed uploads, and critical errors.
 
 ### 3.2 Typography
 - **UI Interface Font**: Inter / system sans-serif (`font-sans`) for general labels, navigation, and menu items.

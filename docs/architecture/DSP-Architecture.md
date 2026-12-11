@@ -21,3 +21,9 @@ The Dynamics Compressor module provides transparent dynamic range control, peak 
 - **Envelope Detection**: Peak and RMS detection algorithms with configurable attack and release time constants to track transient signals accurately.
 - **Gain Computer**: Non-linear transfer function calculation supporting adjustable threshold, ratio, knee width, and makeup gain.
 - **Sidechain Support**: External and internal sidechain filtering capabilities to allow frequency-conscious compression and ducking workflows.
+
+## 4. Shared DSP Modules: Limiter
+The Brickwall Limiter module provides absolute peak control and clipping prevention across both real-time monitoring and final file exports:
+- **Lookahead Buffer**: Implements a small sample delay buffer (typically 1.5ms to 5ms) to anticipate incoming transients and apply gain reduction preemptively without digital distortion.
+- **Attack & Release Ballistics**: Ultra-fast attack times combined with programme-dependent release profiles to maximise perceived loudness while maintaining sonic transparency.
+- **Inter-Sample Peak (ISP) Control**: Oversampling stages to detect and suppress inter-sample peaks generated during digital-to-analog conversion.

@@ -12,7 +12,4 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
 
 ## 3. Data Flow
 1. Client uploads audio via the API Gateway to Object Storage.
-2. An event is published to the Message Broker.
-3. Processing workers pick up the task, fetch the audio, apply the requested DSP/AI pipelines, and write the output back to Object Storage.
-
-## 4. Monorepo Structure & Folder Tree
+2. An event

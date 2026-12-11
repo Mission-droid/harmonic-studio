@@ -54,3 +54,9 @@ The file decoding architecture manages efficient ingestion, validation, and deco
 - **Web Worker Offloading (Client-Side)**: Uses dedicated Web Workers running WASM-compiled decoders (e.g., libsndfile or ffmpeg-wasm) to decode heavy compressed files without freezing the browser UI thread.
 - **Streaming & Chunked Decoding**: For large files approaching the 500MB limit, implements progressive chunk loading and partial decoding to inspect metadata and extract low-resolution waveforms instantly.
 - **Server-Side Ingestion Pipeline (`/services/dsp-worker`)**: Normalises incoming audio assets into standard 32-bit float PCM WAV files at target sample rates (44.1kHz / 48kHz) prior to feeding them into downstream DSP and AI restoration pipelines.
+
+## 10. File Export Architecture
+The file export architecture manages client-side and server-side encoding and packaging of processed audio stems:
+- **Client-Side Encoding (WASM)**: Lighter exports (WAV, compressed MP3/AAC via WASM-based encoders) are encoded directly in browser background workers, allowing immediate direct downloads without server storage roundtrips.
+- **Server-Side Batch Packaging**: Heavy multi-stem bundles, high-bitrate FLAC exports, and complex AI restoration outputs are packaged into ZIP archives in object storage, generating secure presigned download links for the client upon task completion.
+- **Metadata Tagging**: Automatically injects ID3/FLAC metadata tags (title, artist, album, processing profile applied) into exported files before delivery.

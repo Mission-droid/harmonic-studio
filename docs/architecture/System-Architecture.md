@@ -1,0 +1,13 @@
+# System Architecture - Core Audio Platform
+
+## 1. Overview
+The Core Audio Platform is designed as a modular, scalable microservices-based architecture optimised for low-latency audio processing, AI model inference, and real-time streaming/mixing.
+
+## 2. High-Level Components
+- **API Gateway**: Entry point for all client requests, authentication, and rate limiting.
+- **Core Services**: User management, project management, and billing.
+- **Processing Engine (DSP & AI)**: Worker nodes specialised in running C++/Rust DSP algorithms and Python-based AI models (PyTorch/TensorFlow).
+- **Storage Layer**: Object storage (S3-compatible) for raw and processed audio files; PostgreSQL for relational metadata.
+- **Message Broker**: RabbitMQ or Apache Kafka for asynchronous task queuing and inter-service communication.
+
+## 3. Data Flow & Sequence Diagram

@@ -20,3 +20,8 @@
 ## 7. Security & Compliance
 - **Encryption**: TLS 1.3 in transit; AES-256 encryption at rest for all audio assets and relational database records.
 - **Access Control**: Least-privilege IAM policies for S3 buckets and microservice communication via mTLS or internal token validation.
+
+## 8. File Export & Packaging Architecture
+- **Client-Side Rendering & Export**: Utilises browser WebAssembly (WASM) encoders and `OfflineAudioContext` for instant client-side rendering of lightweight edits, generating direct local downloads without server roundtrips.
+- **Server-Side Batch Packaging**: Handles heavy multi-stem output bundles (e.g., separated vocals, accompaniment, and instrument stems) on worker nodes, packaging them into compressed ZIP archives in S3 and issuing secure presigned download links.
+- **Metadata Embedding**: Automatically injects ID3/FLAC metadata tags (title, artist, processing profile) into exported assets prior to client delivery.

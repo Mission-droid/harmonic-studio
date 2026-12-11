@@ -64,8 +64,11 @@ The Harmonic Studio Design System provides the foundational visual, interaction,
 - **Faders**: Vertical and horizontal volume/gain sliders with magnetic snap points at 0dB and infinity (-inf).
 - **Rotary Knobs**: Circular interactive controls supporting drag-to-turn gestures (vertical mouse movement) and double-click to reset to default values. Display live numeric tooltips during adjustment.
 
-### 4.3 Meters & Waveform Canvases
-- **Peak/RMS Meters**: Smooth 60fps vertical/horizontal bar meters driven by AudioWorklet shared memory, featuring peak-hold indicators that decay over 1.5 seconds.
+### 4.3 Meter Components & Audio Visualisation
+- **Peak / RMS Bar Meters**: High-refresh (60fps) vertical or horizontal bar meters driven by AudioWorklet shared memory. Includes color-segmented thresholds (green for safe levels, amber for warning headroom, red for clipping) and peak-hold indicators that decay over 1.5 seconds with click-to-reset peak hold flags.
+- **LUFS Loudness Meters**: Integrated, short-term (3s), and momentary (400ms) loudness metering displays compliant with ITU-R BS.1770-4 standards, providing numeric readout and target level markers (e.g., -14 LUFS for streaming, -24 LUFS for broadcast).
+- **True Peak Meters**: Oversampled peak meters highlighting inter-sample clipping risks during D/A conversion.
+- **Phase Correlation Meter**: Linear horizontal bar meter ranging from -1.0 to +1.0 to monitor mono compatibility and stereo image phase coherence.
 - **Waveform Canvas**: Multi-resolution waveform visualisers supporting pinch-to-zoom, horizontal scrubbing, selection bounding boxes, and region markers.
 
 ### 4.4 Chart Components & Visual Analytics

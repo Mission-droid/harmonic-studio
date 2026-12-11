@@ -32,6 +32,21 @@ const BUCKET_NAME = process.env.S3_BUCKET_NAME || "core-audio-platform-assets";
 const MAX_FILE_SIZE = 500 * 1024 * 1024; // 500MB limit
 const ALLOWED_FORMATS = ["wav", "flac", "mp3", "aiff"];
 
+function getContentType(extension: string): string {
+  switch (extension) {
+    case "wav":
+      return "audio/wav";
+    case "mp3":
+      return "audio/mpeg";
+    case "flac":
+      return "audio/flac";
+    case "aiff":
+      return "audio/aiff";
+    default:
+      return "application/octet-stream";
+  }
+}
+
 export async function generatePresignedUploadUrl(
   req: PresignedUrlRequest
 ): Promise<PresignedUrlResponse> {
@@ -48,11 +63,12 @@ export async function generatePresignedUploadUrl(
 
   const assetId = uuidv4();
   const s3Key = `projects/${req.projectId}/assets/${assetId}.${fileExtension}`;
+  const contentType = getContentType(fileExtension);
 
   const command = new PutObjectCommand({
     Bucket: BUCKET_NAME,
     Key: s3Key,
-    ContentType: `audio/${fileExtension}`,
+    ContentType: contentType,
     Metadata: {
       userId: req.userId,
       projectId: req.projectId,

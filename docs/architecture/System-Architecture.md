@@ -44,7 +44,18 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
   - Consumes tasks from the Message Broker.
   - Fetches raw audio from S3 storage, executes C++/Rust/Python audio pipelines, and uploads processed stems back to S3.
 
-## 6. Technical Implementation Plan
+## 6. API Contracts
+- **Protocol Standards**:
+  - All external client-to-gateway communication uses REST over HTTPS and WebSockets for real-time job progress updates.
+  - Internal service-to-service communication uses REST/gRPC payloads strictly typed via `packages/shared-types`.
+- **Core Endpoints**:
+  - `POST /api/v1/auth/login`: Authenticate user and issue JWT.
+  - `POST /api/v1/projects`: Create a new project workspace.
+  - `POST /api/v1/audio/upload-url`: Request a presigned S3 URL for direct audio upload.
+  - `POST /api/v1/jobs`: Trigger an audio processing job (specifying pipeline type and audio asset ID).
+  - `GET /api/v1/jobs/{id}`: Check processing job status and download links.
+
+## 7. Technical Implementation Plan
 - **Phase 1: Foundation & Core Services**
   - Set up monorepo structure, Docker Compose local environment, and CI/CD pipelines.
   - Implement authentication service (JWT, PostgreSQL) and API Gateway routing.
@@ -57,7 +68,7 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
 - **Phase 4: Frontend & User Interface**
   - Develop Next.js web application for project workspaces, audio waveform visualisation, and dashboard management.
 
-## 7. Risks and Assumptions
+## 8. Risks and Assumptions
 - **Assumptions**:
   - Users will have stable internet connectivity capable of uploading audio files up to 500MB within reasonable timeouts.
   - Target cloud infrastructure will provide adequate GPU scaling for AI-based audio restoration workloads.
@@ -65,7 +76,7 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
   - *High latency during peak load*: Large concurrent audio uploads and heavy AI model inferences may strain message queues and worker capacity. (Mitigation: Implement horizontal pod autoscaling and chunked multipart uploads).
   - *Format compatibility issues*: Unusual or corrupted audio codecs from clients may cause worker crashes. (Mitigation: Implement strict validation and transcoding layers prior to queue ingestion).
 
-## 8. Package Boundaries
+## 9. Package Boundaries
 - **Strict Dependency Direction**:
   - `apps/` and `services/` may depend on `packages/*`.
   - `packages/*` must not depend on any application or service in `apps/` or `services/`.

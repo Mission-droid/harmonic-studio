@@ -55,7 +55,15 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
   - `POST /api/v1/jobs`: Trigger an audio processing job (specifying pipeline type and audio asset ID).
   - `GET /api/v1/jobs/{id}`: Check processing job status and download links.
 
-## 7. Technical Implementation Plan
+## 7. Shared Type Definitions
+- **Location**: Defined within `packages/shared-types` and compiled/published for both TypeScript (frontend and Node.js services) and Python (DSP worker nodes).
+- **Core Models**:
+  - `User`: ID, email, role, created_at.
+  - `Project`: ID, user_id, name, created_at, metadata.
+  - `AudioAsset`: ID, project_id, filename, file_size, format, s3_key, status.
+  - `ProcessingJob`: ID, project_id, asset_id, pipeline_type, status (queued, processing, completed, failed), progress_percentage, output_s3_keys, created_at, updated_at.
+
+## 8. Technical Implementation Plan
 - **Phase 1: Foundation & Core Services**
   - Set up monorepo structure, Docker Compose local environment, and CI/CD pipelines.
   - Implement authentication service (JWT, PostgreSQL) and API Gateway routing.
@@ -68,7 +76,7 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
 - **Phase 4: Frontend & User Interface**
   - Develop Next.js web application for project workspaces, audio waveform visualisation, and dashboard management.
 
-## 8. Risks and Assumptions
+## 9. Risks and Assumptions
 - **Assumptions**:
   - Users will have stable internet connectivity capable of uploading audio files up to 500MB within reasonable timeouts.
   - Target cloud infrastructure will provide adequate GPU scaling for AI-based audio restoration workloads.
@@ -76,7 +84,7 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
   - *High latency during peak load*: Large concurrent audio uploads and heavy AI model inferences may strain message queues and worker capacity. (Mitigation: Implement horizontal pod autoscaling and chunked multipart uploads).
   - *Format compatibility issues*: Unusual or corrupted audio codecs from clients may cause worker crashes. (Mitigation: Implement strict validation and transcoding layers prior to queue ingestion).
 
-## 9. Package Boundaries
+## 10. Package Boundaries
 - **Strict Dependency Direction**:
   - `apps/` and `services/` may depend on `packages/*`.
   - `packages/*` must not depend on any application or service in `apps/` or `services/`.

@@ -45,9 +45,14 @@ The Harmonic Studio Design System provides the foundational visual, interaction,
   - `text-base` (15px, line-height: 22px): Section headings, prominent modal titles.
   - `text-lg` (18px, line-height: 24px): Workspace titles, primary metrics.
 
-### 3.3 Spacing & Layout Grid
-- **Base Unit**: 4px grid system (`space-1` = 4px, `space-2` = 8px, `space-4` = 16px).
-- **Panel Padding**: Standard 16px (`space-4`) padding for workspace cards and inspector panels.
+### 3.3 Spacing, Layout Grid & DAW Geometry
+- **Base Unit**: 4px grid system (`space-1` = 4px, `space-2` = 8px, `space-3` = 12px, `space-4` = 16px, `space-6` = 24px, `space-8` = 32px).
+- **Panel Padding**: Standard 16px (`space-4`) padding for workspace cards, inspector panels, and dialog contents. Compact 8px (`space-2`) padding for dense mixer channel strips and toolbar controls.
+- **DAW Workspace Geometry**:
+  - Track Header Height: Fixed 64px (`h-16`) standard height for audio track headers in timeline views.
+  - Timeline Grid Snap: Aligned to 8px columns representing bar/beat divisions at standard zoom levels.
+  - Inspector Sidebar Width: Fixed 320px (`w-80`) collapsible right-hand panel for parameter editing.
+  - Transport Bar Height: Fixed 56px bottom or top fixed navigation bar for global playback and clock display.
 
 ## 4. Component Library & Primitives
 

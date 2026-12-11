@@ -20,10 +20,4 @@ To enable real-time audio playback, scrubbing, previewing, and client-side light
   - Manages `AudioContext`, gain nodes, analyser nodes, and destination outputs.
 - **AudioWorklet Nodes**:
   - Custom DSP processing runs in dedicated real-time audio threads via `AudioWorkletProcessor`.
-  - Avoids main-thread UI jank and audio stuttering by keeping sample-accurate buffer manipulation off the main JavaScript thread.
-- **WebAssembly (WASM) Integration**:
-  - High-performance C++ and Rust DSP algorithms (filters, EQ, noise suppression modules) are compiled to WASM.
-  - Loaded into the `AudioWorkletGlobalScope`, allowing near-native execution speed for real-time audio manipulation in the browser.
-- **Off-Main-Thread Messaging & Ring Buffers**:
-  - Utilises `MessagePort` and `SharedArrayBuffer` backed by lock-free Ring Buffers for zero-copy communication between the React/Next.js UI thread and the AudioWorklet thread.
-  - Transmits parameter automation data (e.g., slider changes for filter cutoff) and visualisation data (FFT frequency bins) efficiently.
+  - Avoids main-thread UI jank and

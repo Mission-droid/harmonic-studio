@@ -40,3 +40,10 @@ The spectrogram architecture provides time-frequency visualisations for detailed
 - **Short-Time Fourier Transform (STFT)**: Computes overlapping windowed FFT frames via WASM or Web Audio AnalyserNodes to map frequency magnitude over time.
 - **Color Mapping & Rendering**: Converts linear or logarithmic magnitude values into color-mapped image buffers (e.g., viridis/inferno color palettes) rendered efficiently onto HTML5 Canvas or WebGL contexts.
 - **Off-Main-Thread Processing**: Computes spectrogram tiles in background Web Workers or dedicated worklets to prevent UI blocking during large audio file navigation.
+
+## 8. LUFS, RMS, True Peak and Phase Metering Architecture
+The metering architecture provides professional-grade audio analysis and measurement across both real-time playback and batch processing:
+- **LUFS Calculation (ITU-R BS.1770-4)**: Computes momentary (400ms), short-term (3s), and integrated loudness measurements with K-weighting filters and gating blocks.
+- **True Peak Detection**: Employs oversampling (4x) within worklets or server workers to detect inter-sample peaks that cause digital clipping upon D/A conversion.
+- **RMS & Peak Metering**: Fast sample-peak and root-mean-square calculations with configurable ballistics (attack/release time constants).
+- **Phase Correlation & Goniometer**: Calculates inter-channel phase correlation coefficients (-1.0 to +1.0) and Lissajous patterns to detect mono-compatibility and stereo field width issues.

@@ -71,3 +71,10 @@ The Harmonic Studio Design System provides the foundational visual, interaction,
 ### 4.4 Modals & Inspectors
 - **Inspector Panels**: Collapsible right-hand sidebars housing parameter controls for active DSP modules (EQ bands, compressor thresholds, noise reduction profiles).
 - **Modals**: Centered dialogs with backdrop blur (`backdrop-blur-sm bg-black/50`) for file uploads, export configuration, and user settings.
+
+## 5. Dashboard Structure & Layout Hierarchy
+- **Top Navigation Bar**: Global branding, workspace/project switcher, user profile menu, and system status indicators.
+- **Sidebar Navigation**: Collapsible left-hand menu for switching between Projects, Audio Assets, Processing Jobs, Presets, and Settings.
+- **Main Workspace Canvas**: Central viewport dedicated to audio timelines, waveform editors, multi-track mixing consoles, and spectrogram visualisers.
+- **Inspector & Telemetry Sidebar**: Right-hand collapsible panel displaying active module parameters, real-time LUFS/True Peak meters, and job execution logs.
+- **Bottom Transport & Status Bar**: Fixed docking area for global transport controls, timecode display, CPU/memory performance indicators, and asynchronous job progress notifications.

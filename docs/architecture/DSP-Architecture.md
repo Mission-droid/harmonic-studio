@@ -1,7 +1,14 @@
 # DSP Architecture - Core Audio Platform
 
-## 1. Overview
-The Digital Signal Processing (DSP) architecture of the Core Audio Platform spans both client-side (browser/desktop) real-time previewing and server-side high-throughput batch processing. This document details the pipelines, modules, and execution environments.
+## 1. High-Level DSP Architecture & Overview
+The Digital Signal Processing (DSP) architecture of the Core Audio Platform is engineered as a hybrid client-server ecosystem. It balances instantaneous, low-latency client-side audio previewing and rendering (via Web Audio API and WebAssembly) with high-throughput, GPU-accelerated server-side AI model inference and batch processing (via Python, C++, and Rust microservices).
+
+- **Client-Side Real-Time Subsystem**:
+  - Purpose: Real-time audio playback, interactive scrubbing, live parameter tweaking, waveform rendering, and lightweight DSP/restoration previewing without network roundtrips.
+  - Core Technologies: Web Audio API, `AudioWorklet`, WebAssembly (WASM), and `SharedArrayBuffer` with lock-free ring buffers.
+- **Server-Side Batch & AI Processing Engine**:
+  - Purpose: Heavy neural network inference (noise suppression, stem separation, classical music restoration), multi-track mixing, and large file rendering.
+  - Core Technologies: Containerised worker nodes (`/services/dsp-worker`), message brokers (RabbitMQ/Kafka), PyTorch/TensorFlow, and native C++/Rust binaries.
 
 ## 2. Web Audio API Architecture
 The Web Audio API architecture forms the backbone of the client-side audio engine, providing low-latency routing, synthesis, and mixing:
@@ -19,4 +26,4 @@ The AudioWorklet architecture provides sample-accurate, low-latency DSP processi
 The real-time client-side DSP chain follows a strict serial and parallel topology optimized for transparency and artifact-free processing:
 - **Signal Flow Order**: Input Source -> High-Pass/Low-Pass Filters -> Multi-Band Parametric EQ -> Dynamics Compression -> Brickwall Limiter -> Output Destination.
 - **Bypass and Automation**: Each node supports instantaneous sample-accurate bypass switching and parameter interpolation via smooth smoothing coefficients to eliminate zipper noise during slider adjustments.
-- **Latency Compensation**: Minimisation of internal block sizes (typically 128 samples per render quantum) to achieve sub-10ms round-trip latency
+- **Latency Compensation**: Minimisation of internal block sizes (typically 128 samples per render quantum) to achieve sub-10ms round-trip latency.

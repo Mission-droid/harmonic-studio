@@ -1,0 +1,28 @@
+:root {
+  /* Neutrals (Slate/Zinc scale) */
+  --bg-base: #09090b;
+  --bg-surface: #18181b;
+  --bg-elevated: #27272a;
+  --border-color: #3f3f46;
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+
+  /* Primary Brand & Interaction Accents */
+  --accent-primary: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-glow: rgba(59, 130, 246, 0.3);
+
+  /* Audio Metering & Status Semantic Colors */
+  --meter-safe: #10b981;
+  --meter-warning: #f59e0b;
+  --meter-peak: #ef4444;
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+
+  /* DAW Workspace Geometry */
+  --track-header-height: 64px;
+  --inspector-width: 320px;
+  --transport-height: 56px;
+}

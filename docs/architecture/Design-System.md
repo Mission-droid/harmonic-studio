@@ -68,7 +68,13 @@ The Harmonic Studio Design System provides the foundational visual, interaction,
 - **Peak/RMS Meters**: Smooth 60fps vertical/horizontal bar meters driven by AudioWorklet shared memory, featuring peak-hold indicators that decay over 1.5 seconds.
 - **Waveform Canvas**: Multi-resolution waveform visualisers supporting pinch-to-zoom, horizontal scrubbing, selection bounding boxes, and region markers.
 
-### 4.4 Modals & Inspectors
+### 4.4 Chart Components & Visual Analytics
+- **Real-Time Frequency Spectrum (FFT Canvas)**: High-performance HTML5 Canvas component rendering logarithmic frequency bins (20Hz - 20kHz) with adjustable decibel scale overlays (-60dB to 0dB).
+- **LUFS Loudness History Graph**: Line chart component tracking integrated, short-term, and momentary LUFS over time to verify broadcast compliance (e.g., -24 LUFS EBU R128).
+- **Stereo Goniometer / Phase Scope**: Lissajous XY scatter plot rendering phase correlation and stereo field distribution to detect mono compatibility issues.
+- **Spectrogram View**: Time-frequency heatmaps utilizing viridis/inferno color gradients for surgical noise and transient inspection.
+
+### 4.5 Modals & Inspectors
 - **Inspector Panels**: Collapsible right-hand sidebars housing parameter controls for active DSP modules (EQ bands, compressor thresholds, noise reduction profiles).
 - **Modals**: Centered dialogs with backdrop blur (`backdrop-blur-sm bg-black/50`) for file uploads, export configuration, and user settings.
 

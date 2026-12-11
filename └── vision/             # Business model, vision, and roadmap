@@ -12,6 +12,11 @@
 - **Phase 4: Frontend & User Interface**
   - Develop Next.js web application for project workspaces, audio waveform visualisation, and dashboard management.
 
-## 6. Browser-Based DSP Architecture & Processing Flowchart
-To enable real-time audio playback, scrubbing, previewing, and client-side light DSP/restoration directly in the browser without constant server roundtrips, the platform incorporates a robust client-side audio pipeline:
+## 6. Observability, Monitoring & Error Handling
+- **Centralised Logging**: Structured JSON logging across all microservices correlated with distributed trace IDs (OpenTelemetry).
+- **Metrics & Alerting**: Prometheus and Grafana dashboards tracking CPU/GPU utilisation, queue depth, error rates, and API latency.
+- **Error Handling Strategy**: Standardised error payload responses across all APIs with distinct error codes for retryable processing failures versus client-side validation errors.
 
+## 7. Security & Compliance
+- **Encryption**: TLS 1.3 in transit; AES-256 encryption at rest for all audio assets and relational database records.
+- **Access Control**: Least-privilege IAM policies for S3 buckets and microservice communication via mTLS or internal token validation.

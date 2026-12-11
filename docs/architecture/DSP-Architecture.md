@@ -12,16 +12,4 @@ The Digital Signal Processing (DSP) architecture of the Core Audio Platform is e
 
 ## 2. Audio Processing Graph
 The client-side audio processing graph is structured as a directed acyclic graph (DAG) managed via the Web Audio API:
-- **Source Nodes**: HTML5 `<audio>` elements, `AudioBufferSourceNode` loaded via fetch/decode, or live microphone input streams (`MediaStreamAudioSourceNode`).
-- **Processing Nodes**: Chain of custom `AudioWorkletNode` instances executing WebAssembly (WASM) DSP modules (EQ, compression, limiting, restoration filters).
-- **Analysis & Metering Nodes**: `AnalyserNode` and custom worklet-based meters tapping into the graph for real-time FFT, waveform rendering, and LUFS metering without disrupting the audio stream.
-- **Destination Node**: `AudioContext.destination` routing to the system hardware output.
-
-## 3. AudioWorklet Architecture
-The AudioWorklet architecture provides sample-accurate, low-latency DSP processing executed off the main JavaScript thread:
-- **AudioWorkletGlobalScope**: Dedicated real-time audio rendering thread environment running custom processors without garbage collection pauses or UI jank.
-- **MessagePort Communication**: Bidirectional asynchronous messaging between the React/Next.js main thread and AudioWorklets for parameter changes, load status, and configuration updates.
-- **Lock-Free Ring Buffers**: Zero-copy data exchange using `SharedArrayBuffer` and atomic ring buffers to stream spectral analysis data, peak meters, and waveform data back to the UI thread efficiently.
-
-## 4. Real-Time Audio Pipeline
-The real-time audio pipeline integrates the browser's hardware
+- **Source Nodes**: HTML5 `<audio>` elements

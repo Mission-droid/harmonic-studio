@@ -14,3 +14,9 @@ The AudioWorklet architecture provides sample-accurate, low-latency DSP processi
 - **AudioWorkletGlobalScope**: Dedicated real-time audio rendering thread environment running custom processors without garbage collection pauses or UI jank.
 - **MessagePort Communication**: Bidirectional asynchronous messaging between the React/Next.js main thread and AudioWorklets for parameter changes, load status, and configuration updates.
 - **Lock-Free Ring Buffers**: Zero-copy data exchange using `SharedArrayBuffer` and atomic ring buffers to stream spectral analysis data, peak meters, and waveform data back to the UI thread efficiently.
+
+## 4. Real-Time DSP Chain Design
+The real-time client-side DSP chain follows a strict serial and parallel topology optimized for transparency and artifact-free processing:
+- **Signal Flow Order**: Input Source -> High-Pass/Low-Pass Filters -> Multi-Band Parametric EQ -> Dynamics Compression -> Brickwall Limiter -> Output Destination.
+- **Bypass and Automation**: Each node supports instantaneous sample-accurate bypass switching and parameter interpolation via smooth smoothing coefficients to eliminate zipper noise during slider adjustments.
+- **Latency Compensation**: Minimisation of internal block sizes (typically 128 samples per render quantum) to achieve sub-10ms round-trip latency during live monitoring and interactive scrubbing.

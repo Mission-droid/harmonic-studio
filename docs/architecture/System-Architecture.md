@@ -27,3 +27,11 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
   - Implement job status tracking and telemetry (OpenTelemetry, Prometheus).
 - **Phase 4: Frontend & User Interface**
   - Develop Next.js web application for project workspaces, audio waveform visualisation, and dashboard management.
+
+## 5. Risks and Assumptions
+- **Assumptions**:
+  - Users will have stable internet connectivity capable of uploading audio files up to 500MB within reasonable timeouts.
+  - Target cloud infrastructure will provide adequate GPU scaling for AI-based audio restoration workloads.
+- **Risks**:
+  - *High latency during peak load*: Large concurrent audio uploads and heavy AI model inferences may strain message queues and worker capacity. (Mitigation: Implement horizontal pod autoscaling and chunked multipart uploads).
+  - *Format compatibility issues*: Unusual or corrupted audio codecs from clients may cause worker crashes. (Mitigation: Implement strict validation and transcoding layers prior to queue ingestion).

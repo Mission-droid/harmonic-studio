@@ -1,0 +1,20 @@
+# Product Requirements Document: Core Platform
+
+## 1. Introduction
+The Core Platform provides the foundational infrastructure, authentication, project management, file handling, and orchestration capabilities required by all specialised audio cleaning and restoration modules.
+
+## 2. Objectives
+- Provide secure user authentication and multi-tenant organisation management.
+- Establish reliable file upload, storage, and retrieval mechanisms for large audio assets.
+- Deliver a robust task orchestration framework to manage CPU-heavy and GPU-heavy DSP/AI jobs.
+
+## 3. Key Features
+- **User Authentication & Authorisation**: OAuth2/JWT-based secure login and role-based access control.
+- **Project Workspace**: Ability to create projects, group audio files, and manage processing pipelines.
+- **Job Management Dashboard**: Real-time tracking of audio processing tasks (queued, processing, completed, failed).
+- **Storage & Streaming**: Secure temporary storage and streaming playback of processed audio outputs.
+
+## 4. Non-Functional Requirements
+- High availability and horizontal scalability for worker nodes.
+- Secure handling and encryption of user audio data at rest and in transit.
+- API response times under 200ms for standard CRUD operations.

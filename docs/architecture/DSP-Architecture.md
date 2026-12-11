@@ -31,4 +31,19 @@ The Brickwall Limiter module provides absolute peak control and clipping prevent
 ## 5. Shared DSP Modules: Noise Reduction
 The Noise Reduction module provides background noise suppression, stationary hum removal, and spectral gating across both client-side preview and server-side batch pipelines:
 - **Spectral Subtraction & Gating**: Analyses noise floor profiles during silent passages to dynamically attenuate noise frequencies without introducing musical noise artifacts.
-- **Adaptive Thresholding**: Tracks changing noise floors over time to maintain optimal signal-to-noise
+- **Adaptive Thresholding**: Tracks changing noise floors over time to maintain optimal signal-to-noise ratio in challenging field recordings.
+- **AI/WASM Hybrid Execution**: Lightweight spectral gates run via WASM in real-time preview, while advanced deep neural network (DNN) noise suppression models execute on server-side worker nodes.
+
+## 6. Shared DSP Modules: Stereo Processing
+The Stereo Processing module provides spatial manipulation, imaging control, and mid-side (M/S) balancing across client and server environments:
+- **Mid-Side Encoding & Decoding**: Converts left/right (L/R) stereo signals into mid (sum) and side (difference) components for independent processing and spatial enhancement.
+- **Stereo Widening & Narrowing**: Adjusts the balance between mid and side channels to expand or narrow the perceived stereo image width safely without introducing phase cancellation issues.
+- **Balance & Pan Laws**: Implements constant-power panning and channel balancing algorithms to ensure smooth level transitions during stereo spatial positioning.
+
+## 7. Package Structure
+- `packages/audio-utils/`: Shared utility functions, windowing functions, FFT wrappers, and buffer management helpers used by both client and server packages.
+- `packages/shared-types/`: Shared TypeScript and Python interfaces defining audio job payloads, DSP parameter schemas, and WebSocket message contracts.
+
+## 8. Service Boundaries
+- **DSP Worker Isolation (`/services/dsp-worker`)**: Encapsulates all heavy C++/Rust/Python audio processing routines. Isolated from direct database access; communicates strictly via asynchronous message brokers (RabbitMQ/Kafka) and S3 object storage URLs.
+- **API Gateway Interface**: Exposes controlled endpoints for job submission and status polling, protecting internal DSP worker nodes from direct client exposure.

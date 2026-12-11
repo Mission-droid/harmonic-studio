@@ -20,4 +20,55 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
   - `web/`: Next.js frontend application (user dashboard, project workspace, audio player).
   - `desktop/`: Tauri/Electron desktop wrapper (for offline/local processing).
 - `services/`
-  - `api-gateway/`: Main API gateway
+  - `api-gateway/`: Main API gateway and routing service.
+  - `core-service/`: User management, project management, and authentication business logic.
+  - `dsp-worker/`: Audio processing worker nodes (C++/Rust/Python DSP & AI pipelines).
+- `packages/`
+  - `shared-types/`: Shared TypeScript/Python data models and API contracts.
+  - `audio-utils/`: Shared audio utility libraries.
+  - `config/`: Shared ESLint, TypeScript, and logging configurations.
+- `docs/`
+  - `architecture/`: Architecture decision records and system designs.
+  - `prd/`: Product Requirements Documents for core and modules.
+  - `sprints/`: Sprint plans and task breakdowns.
+  - `prompts/`: AI agent system prompts.
+  - `vision/`: Business model, product vision, and roadmap.
+
+## 5. Internal Service Map
+- **API Gateway (`/services/api-gateway`)**
+  - Routes incoming HTTP/WebSocket traffic from `apps/web` and `apps/desktop`.
+  - Handles JWT verification, rate limiting, and request forwarding to downstream internal services.
+- **Core Service (`/services/core-service`)**
+  - Manages users, authentication tokens, projects, and metadata persistence via PostgreSQL.
+- **DSP Worker (`/services/dsp-worker`)**
+  - Consumes tasks from the Message Broker.
+  - Fetches raw audio from S3 storage, executes C++/Rust/Python audio pipelines, and uploads processed stems back to S3.
+
+## 6. Technical Implementation Plan
+- **Phase 1: Foundation & Core Services**
+  - Set up monorepo structure, Docker Compose local environment, and CI/CD pipelines.
+  - Implement authentication service (JWT, PostgreSQL) and API Gateway routing.
+- **Phase 2: Storage & Processing Engine**
+  - Integrate S3-compatible object storage for secure audio file uploads and downloads.
+  - Implement message broker (RabbitMQ/Redis) and basic asynchronous worker nodes for audio ingestion.
+- **Phase 3: DSP & AI Integration**
+  - Integrate C++/Rust/Python processing pipelines into worker nodes.
+  - Implement job status tracking and telemetry (OpenTelemetry, Prometheus).
+- **Phase 4: Frontend & User Interface**
+  - Develop Next.js web application for project workspaces, audio waveform visualisation, and dashboard management.
+
+## 7. Risks and Assumptions
+- **Assumptions**:
+  - Users will have stable internet connectivity capable of uploading audio files up to 500MB within reasonable timeouts.
+  - Target cloud infrastructure will provide adequate GPU scaling for AI-based audio restoration workloads.
+- **Risks**:
+  - *High latency during peak load*: Large concurrent audio uploads and heavy AI model inferences may strain message queues and worker capacity. (Mitigation: Implement horizontal pod autoscaling and chunked multipart uploads).
+  - *Format compatibility issues*: Unusual or corrupted audio codecs from clients may cause worker crashes. (Mitigation: Implement strict validation and transcoding layers prior to queue ingestion).
+
+## 8. Package Boundaries
+- **Strict Dependency Direction**:
+  - `apps/` and `services/` may depend on `packages/*`.
+  - `packages/*` must not depend on any application or service in `apps/` or `services/`.
+  - Shared packages should remain lightweight, framework-agnostic, and well-tested.
+- **Cross-Service Communication**:
+  - Services must communicate via well-defined REST/gRPC contracts or async message payloads defined within `packages/shared-types`. Direct database sharing between services is strictly prohibited.

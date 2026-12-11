@@ -27,3 +27,9 @@ The Brickwall Limiter module provides absolute peak control and clipping prevent
 - **Lookahead Buffer**: Implements a small sample delay buffer (typically 1.5ms to 5ms) to anticipate incoming transients and apply gain reduction preemptively without digital distortion.
 - **Attack & Release Ballistics**: Ultra-fast attack times combined with programme-dependent release profiles to maximise perceived loudness while maintaining sonic transparency.
 - **Inter-Sample Peak (ISP) Control**: Oversampling stages to detect and suppress inter-sample peaks generated during digital-to-analog conversion.
+
+## 5. Shared DSP Modules: Noise Reduction
+The Noise Reduction module provides background noise suppression, stationary hum removal, and spectral gating across both client-side preview and server-side batch pipelines:
+- **Spectral Subtraction & Gating**: Analyses noise floor profiles during silent passages to dynamically attenuate noise frequencies without introducing musical noise artifacts.
+- **Adaptive Thresholding**: Tracks changing noise floors over time to maintain optimal signal-to-noise ratio in challenging field recordings.
+- **AI/WASM Hybrid Execution**: Lightweight spectral gates run via WASM in real-time preview, while advanced deep neural network (DNN) noise suppression models execute on server-side worker nodes.

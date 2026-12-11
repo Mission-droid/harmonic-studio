@@ -18,6 +18,15 @@ To enable real-time audio playback, scrubbing, previewing, and client-side light
 - **Web Audio API Graph**:
   - Acts as the foundational routing and mixing substrate in the browser.
   - Manages `AudioContext`, gain nodes, analyser nodes, and destination outputs.
-- **AudioWorklet Nodes**:
+- **Processing Graph & AudioWorklet Nodes**:
   - Custom DSP processing runs in dedicated real-time audio threads via `AudioWorkletProcessor`.
-  - Avoids main-thread UI jank and
+  - Avoids main-thread UI jank and audio stuttering by keeping sample-accurate buffer manipulation off the main JavaScript thread.
+- **EQ Modules**:
+  - Multi-band parametric EQ and filter modules implemented via WebAssembly (WASM) running inside AudioWorklets.
+  - Provides real-time frequency shaping, high-pass/low-pass filters, and parametric shelf controls with zero audible latency during parameter automation.
+- **WASM Integration**:
+  - High-performance C++ and Rust DSP algorithms are compiled to WASM.
+  - Loaded into the `AudioWorkletGlobalScope`, allowing near-native execution speed for real-time audio manipulation in the browser.
+- **Off-Main-Thread Messaging & Ring Buffers**:
+  - Utilises `MessagePort` and `SharedArrayBuffer` backed by lock-free Ring Buffers for zero-copy communication between the React/Next.js UI thread and the AudioWorklet thread.
+  - Transmits parameter automation data (e.g., slider changes for filter cutoff) and visualisation data (FFT frequency bins) efficiently.

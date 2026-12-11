@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { AppShell } from "@/components/app-shell";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Harmonic Studio",
+    template: "%s | Harmonic Studio",
+  },
+  description: "A focused workspace for audio projects.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
+    </html>
+  );
+}

@@ -32,14 +32,18 @@ The Harmonic Studio Design System provides the foundational visual, interaction,
   - Warning (`--status-warning`): `#f59e0b` (Amber 500) - Job warnings or non-blocking issues.
   - Error (`--status-error`): `#ef4444` (Red 500) - Processing failures, failed uploads, and critical errors.
 
-### 3.2 Typography
+### 3.2 Typography & Numeric Displays
 - **UI Interface Font**: Inter / system sans-serif (`font-sans`) for general labels, navigation, and menu items.
-- **Monospace Timecode / Numeric Font**: JetBrains Mono / Fira Code (`font-mono`) for transport clocks, sample rates, frequencies, and dB values.
+- **Monospace Timecode / Numeric Font**: JetBrains Mono / Fira Code (`font-mono`) with tabular figures (`font-variant-numeric: tabular-nums`) for transport clocks, sample rates, frequencies, and dB values to prevent layout jitter during live updates.
+- **Font Weights**:
+  - Regular (`font-normal`, 400): Body copy, general metadata.
+  - Medium (`font-medium`, 500): UI labels, button text, active states.
+  - Semibold (`font-semibold`, 600): Section headings, prominent values.
 - **Scale**:
-  - `text-xs` (11px): Meter labels, track assignments
-  - `text-sm` (13px): Standard body, button labels, control titles
-  - `text-base` (15px): Section headings, prominent modal titles
-  - `text-lg` (18px): Workspace titles, primary metrics
+  - `text-xs` (11px, line-height: 16px): Meter labels, track assignments, waveform time markers.
+  - `text-sm` (13px, line-height: 18px): Standard body, button labels, control titles.
+  - `text-base` (15px, line-height: 22px): Section headings, prominent modal titles.
+  - `text-lg` (18px, line-height: 24px): Workspace titles, primary metrics.
 
 ### 3.3 Spacing & Layout Grid
 - **Base Unit**: 4px grid system (`space-1` = 4px, `space-2` = 8px, `space-4` = 16px).

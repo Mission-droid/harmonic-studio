@@ -10,7 +10,10 @@ The Core Platform provides the foundational infrastructure, authentication, proj
 
 ## 3. Key Features
 - **User Authentication & Authorisation**: OAuth2/JWT-based secure login and role-based access control.
-- **Project Workspace**: Ability to create projects, group audio files, and manage processing pipelines.
+- **Project Workspace**: 
+  - Ability to create, update, archive, and delete dedicated project workspaces.
+  - Group multiple audio assets and stems into logical project folders.
+  - Manage processing pipelines and track version history of processed audio assets within the workspace.
 - **Job Management Dashboard**: Real-time tracking of audio processing tasks (queued, processing, completed, failed).
 - **Storage & Streaming**: Secure temporary storage and streaming playback of processed audio outputs.
 

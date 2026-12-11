@@ -15,3 +15,9 @@ The Equalisation (EQ) module provides precise frequency shaping across both real
 - **Filter Topologies**: Biquad filter implementations supporting peaking, low-shelf, high-shelf, low-pass, high-pass, and bandpass characteristics.
 - **Coefficient Calculation**: Bilinear transform formulas computed in real-time or offline to map filter frequencies and Q factors to digital domain coefficients.
 - **State Interpolation**: Parameter smoothing coefficients applied during filter gain, frequency, or Q adjustments to prevent audible zipper noise and clicks during interactive UI automation.
+
+## 3. Shared DSP Modules: Compressor
+The Dynamics Compressor module provides transparent dynamic range control, peak management, and punch enhancement across client and server environments:
+- **Envelope Detection**: Peak and RMS detection algorithms with configurable attack and release time constants to track transient signals accurately.
+- **Gain Computer**: Non-linear transfer function calculation supporting adjustable threshold, ratio, knee width, and makeup gain.
+- **Sidechain Support**: External and internal sidechain filtering capabilities to allow frequency-conscious compression and ducking workflows.

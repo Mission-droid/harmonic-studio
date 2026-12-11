@@ -15,7 +15,26 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
 2. An event is published to the Message Broker.
 3. Processing workers pick up the task, fetch the audio, apply the requested DSP/AI pipelines, and write the output back to Object Storage.
 
-## 4. Technical Implementation Plan
+## 4. Monorepo Structure
+- `apps/`
+  - `web/`: Next.js frontend application (user dashboard, project workspace, audio player).
+  - `desktop/`: Tauri/Electron desktop wrapper (for offline/local processing).
+- `services/`
+  - `api-gateway/`: Main API gateway and routing service.
+  - `core-service/`: User management, project management, and authentication business logic.
+  - `dsp-worker/`: Audio processing worker nodes (C++/Rust/Python DSP & AI pipelines).
+- `packages/`
+  - `shared-types/`: Shared TypeScript/Python data models and API contracts.
+  - `audio-utils/`: Shared audio utility libraries.
+  - `config/`: Shared ESLint, TypeScript, and logging configurations.
+- `docs/`
+  - `architecture/`: Architecture decision records and system designs.
+  - `prd/`: Product Requirements Documents for core and modules.
+  - `sprints/`: Sprint plans and task breakdowns.
+  - `prompts/`: AI agent system prompts.
+  - `vision/`: Business model, product vision, and roadmap.
+
+## 5. Technical Implementation Plan
 - **Phase 1: Foundation & Core Services**
   - Set up monorepo structure, Docker Compose local environment, and CI/CD pipelines.
   - Implement authentication service (JWT, PostgreSQL) and API Gateway routing.
@@ -28,7 +47,7 @@ The Core Audio Platform is designed as a modular, scalable microservices-based a
 - **Phase 4: Frontend & User Interface**
   - Develop Next.js web application for project workspaces, audio waveform visualisation, and dashboard management.
 
-## 5. Risks and Assumptions
+## 6. Risks and Assumptions
 - **Assumptions**:
   - Users will have stable internet connectivity capable of uploading audio files up to 500MB within reasonable timeouts.
   - Target cloud infrastructure will provide adequate GPU scaling for AI-based audio restoration workloads.

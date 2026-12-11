@@ -12,7 +12,7 @@ export interface NoiseReductionOptions {
  * @param buffer Audio channel sample buffer in place.
  * @param options Configuration for threshold and reduction intensity.
  */
-شارةApplyNoiseReduction(buffer: Float32Array, options: NoiseReductionOptions): void {
+export function applyNoiseReduction(buffer: Float32Array, options: NoiseReductionOptions): void {
   const thresholdLinear = Math.pow(10, options.threshold / 20);
   const attenuation = Math.max(0, Math.min(1, 1 - options.reductionAmount));
 

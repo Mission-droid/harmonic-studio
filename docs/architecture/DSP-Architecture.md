@@ -47,3 +47,7 @@ The Stereo Processing module provides spatial manipulation, imaging control, and
 ## 8. Service Boundaries
 - **DSP Worker Isolation (`/services/dsp-worker`)**: Encapsulates all heavy C++/Rust/Python audio processing routines. Isolated from direct database access; communicates strictly via asynchronous message brokers (RabbitMQ/Kafka) and S3 object storage URLs.
 - **API Gateway Interface**: Exposes controlled endpoints for job submission and status polling, protecting internal DSP worker nodes from direct client exposure.
+
+## 9. Sequence Diagrams
+
+### 9.1 Client-Side Real-Time DSP Preview Flow

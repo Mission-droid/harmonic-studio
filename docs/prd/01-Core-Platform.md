@@ -12,8 +12,9 @@ The Core Platform provides the foundational infrastructure, authentication, proj
 - **User Authentication & Authorisation**: OAuth2/JWT-based secure login and role-based access control.
 - **Project Workspace**: 
   - Ability to create, update, archive, and delete dedicated project workspaces.
-  - Group multiple audio assets and stems into logical project folders.
+  - Group multiple audio assets and stems into logical project folders and nested sub-folders.
   - Manage processing pipelines and track version history of processed audio assets within the workspace.
+  - Collaborative sharing permissions for team members within organisations.
 - **Job Management Dashboard**: Real-time tracking of audio processing tasks (queued, processing, completed, failed).
 - **Storage & Streaming**: Secure temporary storage and streaming playback of processed audio outputs.
 - **Export Capabilities**:
@@ -41,4 +42,4 @@ The Core Platform provides the foundational infrastructure, authentication, proj
 
 ## 6. Document Status
 - **Status**: Approved for Sprint 1 execution.
-- **Version**: 1.4
+- **Version**: 1.5

@@ -16,6 +16,11 @@ The Core Platform provides the foundational infrastructure, authentication, proj
   - Manage processing pipelines and track version history of processed audio assets within the workspace.
 - **Job Management Dashboard**: Real-time tracking of audio processing tasks (queued, processing, completed, failed).
 - **Storage & Streaming**: Secure temporary storage and streaming playback of processed audio outputs.
+- **Export Capabilities**:
+  - **Multi-Format Support**: Export processed audio and stems in WAV (16/24/32-bit), FLAC, and high-bitrate MP3/AAC.
+  - **Stem Bundling**: Package multi-track restoration outputs (e.g., vocals, accompaniment, noise stems) into compressed ZIP archives with secure presigned download links.
+  - **Metadata Tagging**: Automatically embed ID3/FLAC metadata tags (title, artist, album, processing profile applied) into exported audio assets.
+  - **Client & Server Rendering**: Support instant browser-based export rendering via WASM/OfflineAudioContext for lighter tasks, alongside robust background server-side rendering for heavy AI batch jobs.
 
 ## 4. Technical Constraints & Limits
 - **Supported Audio Formats**: WAV, FLAC, MP3, AIFF (uncompressed preferred for processing pipelines).
@@ -30,4 +35,4 @@ The Core Platform provides the foundational infrastructure, authentication, proj
 
 ## 6. Document Status
 - **Status**: Approved for Sprint 1 execution.
-- **Version**: 1.1
+- **Version**: 1.2

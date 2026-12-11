@@ -47,3 +47,10 @@ The metering architecture provides professional-grade audio analysis and measure
 - **True Peak Detection**: Employs oversampling (4x) within worklets or server workers to detect inter-sample peaks that cause digital clipping upon D/A conversion.
 - **RMS & Peak Metering**: Fast sample-peak and root-mean-square calculations with configurable ballistics (attack/release time constants).
 - **Phase Correlation & Goniometer**: Calculates inter-channel phase correlation coefficients (-1.0 to +1.0) and Lissajous patterns to detect mono-compatibility and stereo field width issues.
+
+## 9. File Decoding Architecture
+The file decoding architecture manages efficient ingestion, validation, and decoding of multi-format audio assets across both client and server environments:
+- **Supported Formats & Codecs**: Handles uncompressed formats (WAV, AIFF) and compressed codecs (FLAC, MP3, AAC, OGG).
+- **Web Worker Offloading (Client-Side)**: Uses dedicated Web Workers running WASM-compiled decoders (e.g., libsndfile or ffmpeg-wasm) to decode heavy compressed files without freezing the browser UI thread.
+- **Streaming & Chunked Decoding**: For large files approaching the 500MB limit, implements progressive chunk loading and partial decoding to inspect metadata and extract low-resolution waveforms instantly.
+- **Server-Side Ingestion Pipeline (`/services/dsp-worker`)**: Normalises incoming audio assets into standard 32-bit float PCM WAV files at target sample rates (44.1kHz / 48kHz) prior to feeding them into downstream DSP and AI restoration pipelines.

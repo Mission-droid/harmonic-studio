@@ -16,17 +16,17 @@ The client-side audio processing engine is structured as a directed acyclic grap
 - **Master Destination Node**:
   - `AudioContext.destination` routing the final processed signal to the system hardware output device (speakers or headphones).
 
-## 3. Client-Side Real-Time Subsystem
+## 3. Client-Side Real-Time Subsystem & AudioWorklet Architecture
 To ensure interactive scrubbing, zero-latency parameter adjustments, and instant feedback without network roundtrips, the browser/desktop client runs a dedicated audio rendering engine.
 
 ### 3.1 Web Audio API Graph
 - **AudioContext Management**: Singleton lifecycle management handling sample rate matching (44.1kHz / 48kHz), user-interaction resume policies, and hardware fallback.
 - **Node Topology**: Directed Acyclic Graph (DAG) separating source nodes, processing worklets, analysis taps, and master destination nodes.
 
-### 3.2 AudioWorklet & Off-Main-Thread Processing
-- **AudioWorkletGlobalScope**: Dedicated real-time audio thread running custom `AudioWorkletProcessor` instances free from garbage collection pauses or UI jank.
-- **MessagePort Communication**: Asynchronous bidirectional messaging between the React UI thread and AudioWorklet processors for parameter automation and configuration updates.
-- **Lock-Free Ring Buffers**: Zero-copy data exchange using `SharedArrayBuffer` and atomic ring buffers to stream spectral analysis data, waveform peaks, and meter levels back to the UI at 60fps.
+### 3.2 AudioWorklet & Off-Main-Thread Processing Architecture
+- **AudioWorkletGlobalScope**: Dedicated real-time audio thread environment running custom `AudioWorkletProcessor` instances free from garbage collection pauses, main-thread blocking, or UI jank.
+- **MessagePort Communication**: Asynchronous bidirectional messaging channel between the React/Next.js main thread and AudioWorklet processors for dynamic parameter automation, loading states, and configuration updates.
+- **Lock-Free Ring Buffers & SharedArrayBuffer**: Zero-copy data exchange using `SharedArrayBuffer` backed by lock-free atomic ring buffers to stream spectral analysis bins, waveform envelope peaks, and metering statistics back to the UI thread efficiently at 60fps.
 
 ### 3.3 Real-Time DAW DSP Chain
 - **Signal Flow Order**: Input Source -> High/Low-Pass Filters -> Multi-Band Parametric EQ -> Dynamics Compressor -> Brickwall Limiter -> Output Destination.

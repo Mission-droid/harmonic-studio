@@ -1,3 +1,5 @@
+export * from "./types/audio";
+
 export interface User {
   id: string;
   email: string;
@@ -39,7 +41,7 @@ export interface ProcessingJob {
   pipelineType: string;
   status: string;
   progressPercentage: number;
-  parameters: Record<string, any>;
+  parameters: Record<string, unknown>;
   errorMessage?: string;
   createdAt: string;
   updatedAt: string;

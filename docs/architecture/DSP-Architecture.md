@@ -21,4 +21,14 @@ The real-time client-side DSP chain follows a strict serial and parallel topolog
 - **Bypass and Automation**: Each node supports instantaneous sample-accurate bypass switching and parameter interpolation via smooth smoothing coefficients to eliminate zipper noise during slider adjustments.
 - **Latency Compensation**: Minimisation of internal block sizes (typically 128 samples per render quantum) to achieve sub-10ms round-trip latency during live monitoring and interactive scrubbing.
 
-## 5
+## 5. Offline Rendering Pipeline
+The offline rendering pipeline uses `OfflineAudioContext` to process audio non-real-time in background threads:
+- **Render Setup**: Instantiation of offline contexts with target sample rates and channel counts matching export specifications.
+- **Buffer Processing**: Feeding decoded audio buffers through the complete DSP effect chain without dropouts or buffer underflows.
+- **Export & Encoding**: Extracting rendered `AudioBuffer` results, encoding to target formats (WAV, FLAC, MP3), and releasing resources.
+
+## 6. Shared Effects Architecture
+The shared effects architecture ensures consistent DSP algorithms across both client-side real-time preview and server-side batch processing:
+- **WASM Core Modules**: Core DSP algorithms (filters, dynamics, restoration) are implemented in C++ or Rust and compiled to WebAssembly for browser use.
+- **Native Worker Libraries**: The exact same C++ or Rust source algorithms are compiled as native shared libraries (`.so`, `.dylib`, or Rust crates) for use in Python/Node.js server-side worker nodes via FFI.
+- **Parity & Verification**: Automated regression test suites feed identical test signals through both the client-side WASM and server-side native pipelines to verify bit-exact or perceptually identical audio output.

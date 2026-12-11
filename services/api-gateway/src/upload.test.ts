@@ -33,14 +33,14 @@ describe("generatePresignedUploadUrl", () => {
     expect(result.s3Key).toContain("project-123/assets/");
   });
 
-  it("should throw an error if file size exceeds 500MB", async () => {
+  it("should throw an error if file size exceeds 2GB", async () => {
     const oversizedRequest = {
       ...validRequest,
-      fileSize: 501 * 1024 * 1024, // 501MB
+      fileSize: 2049 * 1024 * 1024, // 2049MB (> 2GB)
     };
 
     await expect(generatePresignedUploadUrl(oversizedRequest)).rejects.toThrow(
-      "File size exceeds maximum limit of 500MB."
+      "File size exceeds maximum limit of 2GB."
     );
   });
 

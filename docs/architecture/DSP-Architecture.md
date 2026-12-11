@@ -42,4 +42,11 @@ The metering system architecture provides real-time visual feedback for audio mo
 ## 8. File Export Architecture
 The file export architecture manages client-side and server-side encoding and packaging of processed audio stems:
 - **Client-Side Encoding (WASM)**: Lighter exports (WAV, compressed MP3/AAC via WASM-based encoders) are encoded directly in browser background workers, allowing immediate direct downloads without server storage roundtrips.
--
+- **Server-Side Batch Packaging**: Heavy multi-stem bundles and complex restoration outputs are packaged into ZIP archives in object storage, generating secure presigned download links for the client upon task completion.
+
+## 9. Module Integration Points
+The Core Audio Platform exposes standardized DSP plugin and worker interfaces for specialised downstream audio modules:
+- **Verbal Audio Cleaner**: Integrates speech enhancement, de-esser, and AI-based noise/room reverb removal models into both the client-side WASM worklet chain and server-side batch worker nodes.
+- **MP3 Cleaner Restorer**: Provides psychoacoustic artifact removal, bandwidth extension, and clipping restoration algorithms designed for lossy codec recovery.
+- **Classical Music Restorer**: Implements impulse response removal (click/pop detection and interpolation), hum/buzz notch filtering, and rumble reduction tailored for acoustic and orchestral recordings.
+- **DJ Decks Mixer**: Connects multi-deck audio routing, tempo/bpm detection, beatmatching sync, and real-time crossfader/EQ mixing nodes directly into the Web Audio API graph.

@@ -15,33 +15,38 @@ export function extractWaveformPeaks(
   audioBuffer: AudioBuffer,
   samplesPerPixel: number = 1000
 ): WaveformPeakData {
+  if (!Number.isFinite(samplesPerPixel) || samplesPerPixel < 1) {
+    throw new RangeError("samplesPerPixel must be a finite number of at least 1");
+  }
+
+  samplesPerPixel = Math.floor(samplesPerPixel);
+
   const numberOfChannels = audioBuffer.numberOfChannels;
   const length = audioBuffer.length;
   const sampleRate = audioBuffer.sampleRate;
   const duration = audioBuffer.duration;
-
-  // Use channel 0 (or mono mixdown if multi-channel) for peak extraction
-  const channelData = audioBuffer.getChannelData(0);
-  
   const numPeaks = Math.ceil(length / samplesPerPixel);
-  const minPeaks = new Array(numPeaks);
-  const maxPeaks = new Array(numPeaks);
+  const minPeaks = new Array<number>(numPeaks);
+  const maxPeaks = new Array<number>(numPeaks);
+  const channelData = Array.from({ length: numberOfChannels }, (_, channel) =>
+    audioBuffer.getChannelData(channel)
+  );
 
   for (let i = 0; i < numPeaks; i++) {
     const start = i * samplesPerPixel;
     const end = Math.min(start + samplesPerPixel, length);
-    
-    let min = 1.0;
-    let max = -1.0;
+    let min = Number.POSITIVE_INFINITY;
+    let max = Number.NEGATIVE_INFINITY;
 
-    for (let j = start; j < end; j++) {
-      const sample = channelData[j];
-      if (sample < min) min = sample;
-      if (sample > max) max = sample;
+    for (const channel of channelData) {
+      for (let j = start; j < end; j++) {
+        const sample = channel[j];
+        if (sample < min) min = sample;
+        if (sample > max) max = sample;
+      }
     }
 
-    // Handle empty or silent blocks
-    if (min > max) {
+    if (min === Number.POSITIVE_INFINITY) {
       min = 0;
       max = 0;
     }

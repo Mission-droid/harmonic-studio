@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const supportedExtensions = ["mp3", "wav", "flac", "aac"] as const;
 
@@ -15,11 +15,43 @@ function getFileFormat(fileName: string) {
   return fileName.split(".").pop()?.toUpperCase() ?? "AUDIO";
 }
 
+function formatTime(seconds: number) {
+  const totalSeconds = Math.floor(seconds);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const remainingSeconds = totalSeconds % 60;
+
+  if (hours > 0) {
+    return `${hours}:${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
+  }
+
+  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+
 export default function WorkspacePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [audioUrl, setAudioUrl] = useState("");
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    setCurrentTime(0);
+    setDuration(0);
+
+    if (!selectedFile) {
+      setAudioUrl("");
+      return;
+    }
+
+    const url = URL.createObjectURL(selectedFile);
+    setAudioUrl(url);
+
+    return () => URL.revokeObjectURL(url);
+  }, [selectedFile]);
 
   function selectFile(file?: File) {
     if (!file) return;
@@ -33,6 +65,36 @@ export default function WorkspacePage() {
 
     setSelectedFile(file);
     setError("");
+  }
+
+  async function playAudio() {
+    if (!audioRef.current) return;
+
+    try {
+      await audioRef.current.play();
+      setError("");
+    } catch {
+      setError("This audio file could not be played by your browser.");
+    }
+  }
+
+  function stopAudio() {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.pause();
+    if (audio.readyState > HTMLMediaElement.HAVE_NOTHING) {
+      audio.currentTime = 0;
+    }
+    setCurrentTime(0);
+  }
+
+  function seekAudio(time: number) {
+    const audio = audioRef.current;
+    if (!audio || duration <= 0) return;
+
+    audio.currentTime = time;
+    setCurrentTime(time);
   }
 
   function handleDrop(event: React.DragEvent<HTMLDivElement>) {
@@ -135,6 +197,22 @@ export default function WorkspacePage() {
 
           {selectedFile && (
             <div className="mt-6 w-full rounded-xl border border-white/[0.09] bg-white/[0.035] p-5 text-left">
+              <audio
+                ref={audioRef}
+                aria-label={`Audio preview: ${selectedFile.name}`}
+                src={audioUrl || undefined}
+                preload="metadata"
+                onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+                onLoadedMetadata={(event) => {
+                  const audioDuration = event.currentTarget.duration;
+                  setDuration(Number.isFinite(audioDuration) ? audioDuration : 0);
+                }}
+                onDurationChange={(event) => {
+                  const audioDuration = event.currentTarget.duration;
+                  setDuration(Number.isFinite(audioDuration) ? audioDuration : 0);
+                }}
+                onError={() => setError("This audio file could not be played by your browser.")}
+              />
               <div className="flex items-start justify-between gap-4">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-violet-400/10 text-xs font-semibold text-violet-200">
@@ -156,6 +234,50 @@ export default function WorkspacePage() {
                 >
                   Remove
                 </button>
+              </div>
+              <div className="mt-5 border-t border-white/[0.08] pt-4">
+                <div className="flex items-center gap-3">
+                  <button
+                    className="rounded-lg bg-violet-400 px-4 py-2 text-sm font-medium text-zinc-950 transition hover:bg-violet-300"
+                    type="button"
+                    onClick={playAudio}
+                  >
+                    Play
+                  </button>
+                  <button
+                    className="rounded-lg border border-white/15 px-4 py-2 text-sm text-zinc-200 transition hover:bg-white/[0.07]"
+                    type="button"
+                    onClick={() => audioRef.current?.pause()}
+                  >
+                    Pause
+                  </button>
+                  <button
+                    className="rounded-lg border border-white/15 px-4 py-2 text-sm text-zinc-200 transition hover:bg-white/[0.07]"
+                    type="button"
+                    onClick={stopAudio}
+                  >
+                    Stop
+                  </button>
+                </div>
+                <label className="mt-4 block" htmlFor="audio-progress">
+                  <span className="sr-only">Seek through audio</span>
+                  <input
+                    id="audio-progress"
+                    aria-label="Seek through audio"
+                    className="h-2 w-full cursor-pointer accent-violet-400 disabled:cursor-not-allowed disabled:opacity-40"
+                    type="range"
+                    min="0"
+                    max={duration || 0}
+                    step="0.1"
+                    value={Math.min(currentTime, duration)}
+                    disabled={duration <= 0}
+                    onChange={(event) => seekAudio(Number(event.currentTarget.value))}
+                  />
+                </label>
+                <div className="mt-1 flex justify-between text-xs tabular-nums text-zinc-500">
+                  <span>Current Time: {formatTime(currentTime)}</span>
+                  <span>Total Duration: {formatTime(duration)}</span>
+                </div>
               </div>
               <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-4 sm:grid-cols-3">
                 <div>

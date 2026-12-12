@@ -1,19 +1,14 @@
 .aider*
 
-# Dependencies
 node_modules/
+**/node_modules/
 
-# Next.js
 .next/
 out/
-
-# Build output
 dist/
 build/
 
-# Logs
 *.log
 
-# Environment files
 .env
 .env.local

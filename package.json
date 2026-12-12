@@ -1,11 +1,10 @@
 {
-  "name": "@harmonic/audio-utils",
+  "name": "harmonic-studio",
   "version": "1.0.0",
   "private": true,
-  "main": "src/index.ts",
-  "types": "src/index.ts",
-  "dependencies": {},
-  "devDependencies": {
-    "typescript": "^5.0.0"
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm --filter @harmonic/web dev",
+    "build": "pnpm --filter @harmonic/web build"
   }
 }
